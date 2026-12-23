@@ -19,8 +19,10 @@
 - **professional-engineering** (v2.x): tier every change T0–T3 in one line; Phase 0 comes after
   the SRS; durable state, traceability, independent verification, separate commit/merge/release
   gates. Never self-certify parity or release.
-- **Codebase Memory** is mandatory graph-first discovery for structural code work: verify project
-  `abcde-expert` freshness and `check_index_coverage` for cited paths before structural edits.
+- **Codebase Memory** is mandatory graph-first discovery for structural code work: confirm the
+  project for this repository with `list_projects` (current index name
+  `D-SF-Projects-ABCDE-Expert`), verify freshness and `check_index_coverage` for cited paths
+  before structural edits.
   If the mandatory index/toolchain is unavailable or unverifiable, **STOP development and report
   the blocker**; rebuilding the index is allowed. MQL5 parser limitation is recorded honestly:
   use source reads as documented fallback for `.mq5/.mqh` where the graph cannot expose them.
