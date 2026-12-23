@@ -1,0 +1,23 @@
+# Never commit compiled reference/clone binaries
+*.ex5
+*.ex4
+*.exw
+
+# Private raw evidence vault and reference files (kept outside Git)
+reference/private/
+/evidence/
+*.set
+
+# Capture outputs / logs / reports
+captures/
+*.log
+
+# Build outputs and Python caches
+build/
+__pycache__/
+*.pyc
+
+# Local/OS noise
+.vscode/
+Thumbs.db
+desktop.ini
