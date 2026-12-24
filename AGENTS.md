@@ -7,8 +7,12 @@
 
 - **ABCDE Expert** — clean-room MQL5 clone of a licensed MT5 automated expert (ICT 30Entry
   ABCDE, reference metadata v4.00, DemoOnly/AccountLocked X64 build). Tier **T3**.
-- **Current stage:** PRE-SRS evidence collection. Do **not** write product code or Spec Kit
-  artifacts until the dataset is complete, the SRS is written and audited.
+- **Current stage:** EVIDENCE DATASET COMPLETE (Phase 1–3, 548 captures `C001`–`C548`). Do **not**
+  write product code or Spec Kit artifacts until the SRS is written and audited.
+- Owner decisions (2026-12-24): clone must **not** implement a real-account/DemoOnly lock
+  (unlimited behavior; reference lock semantics are an untested non-goal); exact internal source
+  formulas are the only owner-accepted OPEN exception. Everything else in the redacted
+  `OPEN_GAPS.md` is resolved/bounded.
 - Source artifact and exploratory facts: `docs/verification/2026-12-23-feasibility-probe.md`.
 - Capture rules and phase coverage: `docs/capture-protocol.md`; progress: `docs/capture-log.md`.
 - Release target: `1.0.0` (unreleased).

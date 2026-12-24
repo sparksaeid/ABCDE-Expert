@@ -1,10 +1,11 @@
 # ABCDE Expert — clean-room clone (evidence-first)
 
-**Status:** EVIDENCE DATASET COMPLETE (CAP-20261223-001, 388 captures `C001`–`C388`, 2026-12-23) — SRS drafting/audit next. No product code, Spec Kit artifacts or release exist yet.
+**Status:** EVIDENCE DATASET COMPLETE — Phase 3 (CAP-20261223-001, 548 captures `C001`–`C548`, 2026-12-24) — SRS drafting/audit next. No product code, Spec Kit artifacts or release exist yet.
 Reference: licensed MetaTrader 5 expert `ICT_30Entry_ABCDE_EA_v4_DemoOnly_AccountLocked_X64.ex5`
 (metadata version `4.00`, SHA-256
 `d2a5613782927a46d956e67c745860de69d0c1a3fe67842e2c5c515a258decda`).
 Behavior only: no decompiled or recovered source exists or is claimed.
+Owner decision (2026-12-24): the clone must not implement a real-account/DemoOnly lock; behavior is unlimited across accounts. Reference real-account lock behavior is an untested non-goal. Only exact internal source formulas remain an owner-accepted OPEN exception.
 
 ## Goal
 

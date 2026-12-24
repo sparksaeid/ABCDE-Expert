@@ -10,7 +10,7 @@ Exploratory only — not formal capture IDs; see
 [`verification/2026-12-23-feasibility-probe.md`](verification/2026-12-23-feasibility-probe.md).
 Established target hash, EX5 opacity, Strategy Tester compatibility, and the 192-input surface.
 
-## CAP-20261223-001 — complete redacted dataset, final 388 captures (2026-12-23)
+## CAP-20261223-001 — Phase 1–3 complete redacted dataset, 548 captures (through 2026-12-24)
 
 - **Environment:** isolated Linux/Wine, MT5 build 6416, MetaQuotes-Demo virtual account, portable
   MT5, Strategy Tester single tests on XAUUSD M1 1-minute OHLC (10,000 USD virtual deposit, 1:100,
@@ -54,21 +54,28 @@ Established target hash, EX5 opacity, Strategy Tester compatibility, and the 192
   `show_pattern=false`): 4 trendline objects per pattern `pattern_0..3_<id>`, anchors A–E,
   DodgerBlue default/Red with 255, removal at end of test; screenshots + agent-log blocks stored.
 
+### Phase 3 — `C389`–`C548` (2026-12-24 closure batch)
+
+- `C389`–`C406` SLAction closure: code 6 no SL modification for params 0.01/0.1/10/100/1000/3540/3550/3600/3700 in slots 1–2; code 4/5 paired fixed-R equivalence incl. -1/5/10/0.5/100/3540.
+- `C407`–`C414`, `C510`–`C511` roulette thresholds across models 0/1/5 and extended window: `RouletteWinMinR=100` changed model 5 (222 deals/10028.85 vs 168/11115.65) though unchanged on models 0/1; `RouletteLossMaxR` unchanged tested models; `C415`–`C434` volatility/HA/quality-score boundaries; `C435`–`C442` structural fallback inert & pattern-quality components.
+- `C443`–`C452` MaxSLATR skip thresholds (4→29 skips, 5→6, 6→3, 7→2, 8/9/10→0) and MaxSpreadPoints 20–40 unchanged; `C453`–`C485` model-sensitive probes (model1 stops/RTP, hybrid SL, min structure, FTB, AMD, PD, inducement, stopping volume); `C486`–`C489` lockout hours 0 equals 1 for consecutive-loss and max-DD lockouts; `C490`–`C501` filter combinations with exact message counts.
+- `C502`–`C514` extended-window NDS/model/TP/roulette/concurrency probes; `C515`–`C517` MaxSpread 12/15/18 boundary; `C518`–`C544` model stop/RTP/PD/StopVol/InvalidateMinATR/cancel/pending/spread follow-ups; `C545` baseline repeat; `C546`–`C548` default-input baselines on EURUSD/GBPUSD/USDJPY M1.
+- Supplemental 2026-12-24 live observation outside capture IDs: live XAUUSD M1 chart with expert saved config (`InpEntryMode=1`, `show_pattern=true`, full-day block, `MaxTotalLots=0.001`, `WriteCSV=false`, AlgoTrading off) watched ~6 min with positions/orders 0 and no `pattern_*` objects; chart profile saved expert config and reloaded successfully on restart (`screenshots/live/` cropped). Tester Backtest tab metrics sample saved at `screenshots/ui/backtest_summary_baseline.png`.
+
 ### Coverage/result and handoff package
 
 - All **192 inputs** varied from default at least once; isolation captures added for model-specific,
-  NDS, quality, volatility, structural-TP and SL-action parameters. New messages discovered in
+  NDS, quality, volatility, structural-TP, SL-action, boundaries, filter combos and model contexts. New messages discovered in
   Phase 2: `ENTRY SKIP | mode 00 | SL distance above the maximum (ATR multiple)` (`C214`/`C215`) and
   `ENTRY CANCEL | زون اردربلاک قدیمی است` (`C332`).
-- **Redacted handoff package** built 2026-12-23 outside Git: 388 captures (logs/reports/summary
-  JSON), `INDEX.md`, `index.csv`, `inputs_contract.tsv`, `MODELS.md`, `MESSAGES.md`, `COVERAGE.md`,
-  `OPEN_GAPS.md`, `VISUAL.md`, `UI_NOTES.md`, `README.md`, `PROMPT.md`, `manifest.json` (SHA-256),
-  and sanitized `screenshots/visual` (15 images) + `screenshots/ui` (44 images, top title bar
-  cropped to remove account identifier). The exact Claude prompt is mirrored at
-  [`claude-srs-prompt.md`](claude-srs-prompt.md).
-- **Recorded OPEN boundaries:** real-account lock/DemoOnly semantics (not tested by safety);
-  exact internal formulas/source (EX5 opaque); SLAction code 6 and 4-vs-5 distinction; live-chart
-  (non-tester) persistence; other symbols/brokers/ticks; persistent state/restart; full UI label
-  transcription (screenshots preserved); tester summary metrics; inputs that showed no effect in
-  tested windows. See redacted `OPEN_GAPS.md`; SRS drafting/audit comes next; no product code or
-  Spec Kit artifacts exist yet.
+- Owner decisions (2026-12-24): clone must **not** implement real-account/DemoOnly lock (unlimited
+  behavior; reference lock semantics untested non-goal); exact internal source formulas are the only
+  owner-accepted OPEN exception. All other former gaps are resolved/bounded in `OPEN_GAPS.md`.
+- **Redacted handoff package** rebuilt outside Git: 548 captures (logs/reports/summary JSON),
+  `INDEX.md`, `index.csv`, `inputs_contract.tsv`, `MODELS.md`, `MESSAGES.md`, `COVERAGE.md`,
+  `OPEN_GAPS.md`, `VISUAL.md`, `UI_NOTES.md`, `UI_LABELS.md`, `inputs_ui_labels.tsv`, `README.md`,
+  `PROMPT.md`, `manifest.json` (SHA-256), and sanitized `screenshots/visual` (15), `screenshots/ui`
+  (45 incl. backtest summary), `screenshots/live` (2). Exact Claude prompt mirrored at
+  [`claude-srs-prompt.md`](claude-srs-prompt.md). Desktop handoff zip
+  `abcde-srs-handoff-FULL.zip` SHA-256 `c10470622662e2e630d3d82d1b6efc0a07366bf9333e2c2608b7f333e2b9047a`.
+- SRS drafting/audit comes next; no product code or Spec Kit artifacts exist yet.
